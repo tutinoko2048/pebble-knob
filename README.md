@@ -1,5 +1,11 @@
 # pebble-knob
 
+> **English:** Make the volume knob on Creative Pebble Pro speakers control whatever output device you are using on Windows, such as headphones or Bluetooth earbuds.
+>
+> Normally, when another device is the default output, turning the knob shows the Windows volume bar but the volume you hear does not change. Windows applies the knob to the Pebble Pro's own volume instead. This tool listens to the knob and changes the default output device's volume.
+>
+> To install, download `PebbleKnob.exe` from the [latest release](https://github.com/tutinoko2048/pebble-knob/releases/latest) and run it. It runs in the background with no window. To start it when you sign in, put a shortcut to it in the `shell:startup` folder. To stop it, end `PebbleKnob` in Task Manager. Tested only with the Pebble Pro (USB ID `041E:3287`) on Windows 11.
+
 Creative Pebble Pro の音量つまみで、いまの既定の出力先 (イヤホンなど) の音量を変える Windows 用ツール。
 
 Windows は、つまみの信号で既定の出力先ではなく Pebble Pro 自身の音量を変える。そのため、イヤホンなどに出力しているときはつまみが効かない。このツールはつまみの信号を直接受け取り、既定の出力先の音量を 1 段ずつ変える。

@@ -28,6 +28,15 @@ Windows は、つまみの信号で既定の出力先ではなく Pebble Pro 自
 dotnet format
 ```
 
+## リリース
+
+`v` で始まる注釈付きタグを push すると、GitHub Actions がビルドして `PebbleKnob.exe` を Release に公開する。タグのメッセージがリリースノートになる。
+
+```powershell
+git tag -a v0.1.0 -m "- 変更点"
+git push origin v0.1.0
+```
+
 ## 構成
 
 | ファイル | 役割 |

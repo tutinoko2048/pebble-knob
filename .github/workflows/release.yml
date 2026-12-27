@@ -1,0 +1,52 @@
+name: Release
+
+# v0.1.0 のようなタグを push すると、ビルドして PebbleKnob.exe を GitHub Release に公開する。
+# リリースノートには注釈付きタグのメッセージを使う:
+#   git tag -a v0.1.0 -m "- 変更点 1" -m "- 変更点 2" && git push origin v0.1.0
+# v0.1.0-beta.1 のように - が入るタグは prerelease にする。
+# 同じタグの Release がすでにあれば、ファイルだけ差し替える。
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    defaults:
+      run:
+        # pwsh だと、日本語のタグメッセージが文字化けすることがある
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - run: dotnet format --verify-no-changes
+
+      - name: Build (v0.1.0 -> 0.1.0)
+        run: dotnet build -c Release -p:Version="${TAG#v}"
+
+      - name: Publish the release
+        run: |
+          exe=bin/Release/net48/PebbleKnob.exe
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" "$exe" --clobber
+            exit
+          fi
+
+          # actions/checkout は注釈なしのタグにするので、メッセージを読むために取り直す
+          git fetch --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          git tag -l --format='%(contents)' "$TAG" > notes.md
+
+          flags=()
+          case "$TAG" in *-*) flags+=(--prerelease) ;; esac
+          gh release create "$TAG" "$exe" --verify-tag --title "$TAG" --notes-file notes.md "${flags[@]}"

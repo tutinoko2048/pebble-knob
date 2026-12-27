@@ -12,5 +12,5 @@ trim_trailing_whitespace = true
 [*.ps1]
 charset = utf-8-bom
 
-[*.{csproj,md}]
+[*.{csproj,md,yml}]
 indent_size = 2

@@ -7,22 +7,38 @@ Windows は、つまみの信号で既定の出力先ではなく Pebble Pro 自
 - Pebble Pro から出力しているときは何もしない (Windows の動作のまま)。
 - 裏で動いた Pebble Pro の音量は、回し終わって約 0.4 秒後に元に戻す。
 
-## 使い方
+## インストール
 
-ビルドして常駐させる (.NET SDK が必要)。コードを変えたときも、同じコマンドで入れ替わる。
+Windows 11 (x64) で動く。ランタイムの追加インストールは要らない。
+
+1. [最新の Release](https://github.com/tutinoko2048/pebble-knob/releases/latest) から `PebbleKnob.exe` をダウンロードし、消さない場所 (例: `%LOCALAPPDATA%\Programs\PebbleKnob`) に置く。
+2. `PebbleKnob.exe` を起動する。画面には何も出ず、すぐにつまみが効くようになる。
+3. ログイン時に自動で起動させるには、`Win + R` で `shell:startup` を開き、そこに `PebbleKnob.exe` のショートカットを置く。
+
+exe には署名がないので、初回の起動時に「Windows によって PC が保護されました」と出ることがある。その場合は「詳細情報」→「実行」を選ぶ。
+
+止めるには、タスクマネージャーで `PebbleKnob` を終了する。アンインストールするには、終了してから exe とショートカットを消す。
+
+### ソースからインストールする
+
+.NET 11 SDK が必要。ビルド、`%LOCALAPPDATA%\Programs\PebbleKnob` への配置、ログイン時の自動起動 (`HKCU` の `Run`) の登録、起動までをまとめて行う。コードを変えたときも、同じコマンドで入れ替わる。
 
 ```powershell
-.\install.ps1
+git clone https://github.com/tutinoko2048/pebble-knob.git
+cd pebble-knob
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 ```
 
-`%LOCALAPPDATA%\Programs\PebbleKnob` に exe を置き、ログイン時の自動起動 (`HKCU` の `Run`) に登録して起動する。画面には何も出ない。
+常駐をやめるには、最後のコマンドに `-Uninstall` を付けて実行する。
 
-- 一時的に止める: `Stop-Process -Name PebbleKnob`
-- 常駐をやめる: `.\install.ps1 -Uninstall`
+## 開発
+
+```powershell
+dotnet build -c Release
+```
 
 `PebbleKnob.exe 60` のように秒数を渡すと、その時間で自動終了する (動作確認用)。
-
-## 整形
+### 整形
 
 ```powershell
 dotnet format

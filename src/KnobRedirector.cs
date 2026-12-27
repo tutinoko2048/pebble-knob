@@ -8,6 +8,7 @@ internal sealed class KnobRedirector : IDisposable
 {
     private const string PebbleName = "Pebble Pro";
     private const int PollIntervalMs = 100;
+    private const int SearchIntervalMs = 2000;
     private const int RestoreDelayMs = 400;
 
     private readonly AudioOutputs _outputs = new();
@@ -22,7 +23,7 @@ internal sealed class KnobRedirector : IDisposable
         FindPebble();
         Console.WriteLine(_pebble == null
             ? "Pebble Pro が見つかりません (接続を待ちます)"
-            : $"動作中です。つまみを回してください。このウィンドウを閉じると終了します。Pebble={_pebbleVolume:P0}");
+            : $"動作中です。Pebble={_pebbleVolume:P0}");
 
         _timer.Tick += (_, _) => OnTick();
         _timer.Start();
@@ -54,6 +55,7 @@ internal sealed class KnobRedirector : IDisposable
     {
         _pebble = _outputs.GetActive().Find(IsPebble);
         _pebble?.TryGetVolume(out _pebbleVolume);
+        _timer.Interval = _pebble == null ? SearchIntervalMs : PollIntervalMs;
     }
 
     /// <summary>

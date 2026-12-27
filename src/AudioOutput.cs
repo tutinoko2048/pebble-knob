@@ -30,9 +30,18 @@ internal sealed class AudioOutputs
         devices.GetCount(out var count);
         for (var i = 0; i < count; i++)
         {
-            if (devices.Item(i, out var device) == 0)
+            if (devices.Item(i, out var device) != 0)
+            {
+                continue;
+            }
+
+            try
             {
                 outputs.Add(new AudioOutput(device));
+            }
+            catch (COMException)
+            {
+                // 列挙した直後に取り外された出力先は飛ばす。
             }
         }
 

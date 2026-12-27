@@ -9,13 +9,16 @@ Windows は、つまみの信号で既定の出力先ではなく Pebble Pro 自
 
 ## 使い方
 
-.NET SDK でビルドする。
+ビルドして常駐させる (.NET SDK が必要)。コードを変えたときも、同じコマンドで入れ替わる。
 
 ```powershell
-dotnet build -c Release
+.\install.ps1
 ```
 
-`bin\Release\net48\PebbleKnob.exe` を起動すると動き始め、ウィンドウを閉じると終了する。自動起動はしない。
+`%LOCALAPPDATA%\Programs\PebbleKnob` に exe を置き、ログイン時の自動起動 (`HKCU` の `Run`) に登録して起動する。画面には何も出ない。
+
+- 一時的に止める: `Stop-Process -Name PebbleKnob`
+- 常駐をやめる: `.\install.ps1 -Uninstall`
 
 `PebbleKnob.exe 60` のように秒数を渡すと、その時間で自動終了する (動作確認用)。
 

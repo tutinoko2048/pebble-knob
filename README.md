@@ -62,3 +62,7 @@ git push origin v0.1.0
 | `src/KnobRedirector.cs` | 出力先の音量変更と、Pebble Pro の音量の復元 |
 | `src/AudioOutput.cs` | 出力先の取得と音量操作 |
 | `src/CoreAudio.cs` | Core Audio API の COM 定義 |
+
+## ライセンス
+
+[MIT](LICENSE)
